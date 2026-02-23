@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dtfprep.online — Scale Your DTF Print Business</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ec;
+    --ink: #1a1714;
+    --orange: #ff4e00;
+    --orange-light: #ff7234;
+    --yellow: #ffd60a;
+    --gray: #2e2b28;
+    --gray-light: #3d3935;
+    --muted: #9a9590;
+    --border: rgba(245,242,236,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(20px);
+    background: rgba(10,10,10,0.8);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    color: var(--white);
+    text-decoration: none;
+  }
+
+  .nav-logo span { color: var(--orange); }
+
+  .nav-cta {
+    background: var(--orange);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 10px 22px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .nav-cta:hover { background: var(--orange-light); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 40px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(245,242,236,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(245,242,236,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: 30%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,78,0,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--orange);
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 10vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+    max-width: 900px;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--orange);
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 19px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 48px;
+    line-height: 1.7;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-sub strong {
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    display: inline-block;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--yellow);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: -1;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(255,78,0,0.35); }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary:hover { color: var(--black); background: var(--yellow); }
+
+  .hero-note {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* TICKER */
+  .ticker-wrap {
+    overflow: hidden;
+    background: var(--orange);
+    padding: 14px 0;
+    position: relative;
+  }
+
+  .ticker {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+  }
+
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    color: var(--black);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .ticker-item::after {
+    content: '◆';
+    font-size: 10px;
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* BEFORE / AFTER */
+  .section {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--orange);
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(44px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: 0.01em;
+    margin-bottom: 60px;
+  }
+
+  .before-after {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+  }
+
+  .ba-card {
+    background: var(--gray);
+    padding: 48px;
+  }
+
+  .ba-card.after { background: #1a1200; border-left: 3px solid var(--orange); }
+
+  .ba-card-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 0.05em;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .ba-card-label.bad { color: #ff6b6b; }
+  .ba-card-label.good { color: var(--orange); }
+
+  .ba-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+
+  .ba-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+  }
+
+  .ba-list li .icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* HOW IT WORKS */
+  .hiw-full {
+    background: var(--gray);
+    padding: 100px 40px;
+  }
+
+  .hiw-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .step {
+    background: var(--black);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .step:hover { transform: translateY(-4px); }
+
+  .step::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .step:hover::before { transform: scaleX(1); }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: rgba(245,242,236,0.06);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 0.05em;
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  .step p { font-size: 15px; color: var(--muted); line-height: 1.6; }
+
+  /* STATS */
+  .stats-band {
+    background: var(--orange);
+    padding: 70px 40px;
+  }
+
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: var(--black);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(10,10,10,0.7);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* WHAT WE DO */
+  .features {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .feature-item {
+    background: var(--gray);
+    padding: 36px 40px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    transition: background 0.2s;
+  }
+
+  .feature-item:hover { background: var(--gray-light); }
+
+  .feature-check {
+    width: 28px;
+    height: 28px;
+    background: var(--orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .feature-text { font-size: 16px; font-weight: 500; }
+  .feature-text small { display: block; font-size: 14px; font-weight: 300; color: var(--muted); margin-top: 4px; }
+
+  /* WHO THIS IS FOR */
+  .for-section {
+    background: var(--gray);
+    padding: 100px 40px;
+  }
+
+  .for-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .for-list { list-style: none; display: flex; flex-direction: column; gap: 20px; margin-top: 48px; }
+
+  .for-list li {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 18px;
+    font-weight: 500;
+    padding: 20px 24px;
+    background: var(--black);
+    border-left: 3px solid var(--orange);
+  }
+
+  .for-aside {
+    background: var(--black);
+    padding: 52px;
+    border-top: 3px solid var(--orange);
+  }
+
+  .for-aside-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    margin-bottom: 24px;
+    line-height: 1;
+  }
+
+  .for-aside-title span { color: var(--orange); }
+
+  .for-aside p { color: var(--muted); line-height: 1.7; margin-bottom: 16px; }
+
+  /* PACKAGES */
+  .packages {
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+  }
+
+  .pkg {
+    background: var(--gray);
+    padding: 48px 36px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .pkg:hover { transform: translateY(-6px); }
+
+  .pkg.featured {
+    background: var(--orange);
+    color: var(--black);
+  }
+
+  .pkg-badge {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    background: var(--yellow);
+    color: var(--black);
+    display: inline-block;
+    padding: 5px 12px;
+    margin-bottom: 24px;
+    font-weight: 700;
+    width: fit-content;
+  }
+
+  .pkg-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 38px;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .pkg-desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 32px;
+  }
+
+  .pkg.featured .pkg-desc { color: rgba(10,10,10,0.65); }
+
+  .pkg-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    margin-bottom: 32px;
+    line-height: 1;
+  }
+
+  .pkg-price span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    vertical-align: super;
+  }
+
+  .pkg-features { list-style: none; display: flex; flex-direction: column; gap: 12px; flex: 1; margin-bottom: 40px; }
+
+  .pkg-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 15px;
+  }
+
+  .pkg-features li::before {
+    content: '→';
+    color: var(--orange);
+    flex-shrink: 0;
+    font-weight: 700;
+  }
+
+  .pkg.featured .pkg-features li::before { color: var(--black); }
+
+  .pkg-btn {
+    display: block;
+    text-align: center;
+    background: var(--black);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 16px;
+    transition: all 0.2s;
+  }
+
+  .pkg.featured .pkg-btn {
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .pkg-btn:hover {
+    background: var(--orange);
+    color: var(--white);
+  }
+
+  .pkg.featured .pkg-btn:hover { background: var(--yellow); color: var(--black); }
+
+  /* FAQ */
+  .faq-section {
+    background: var(--gray);
+    padding: 100px 40px;
+  }
+
+  .faq-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .faq-list { margin-top: 60px; display: flex; flex-direction: column; gap: 2px; }
+
+  .faq-item {
+    background: var(--black);
+    overflow: hidden;
+  }
+
+  .faq-q {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    padding: 28px 32px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    transition: background 0.2s;
+  }
+
+  .faq-q:hover { background: var(--gray-light); }
+
+  .faq-icon {
+    font-size: 22px;
+    color: var(--orange);
+    flex-shrink: 0;
+    transition: transform 0.3s;
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+
+  .faq-item.open .faq-a { max-height: 300px; }
+
+  .faq-a-inner {
+    padding: 0 32px 28px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* CTA BANNER */
+  .cta-banner {
+    padding: 120px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(255,78,0,0.15) 0%, transparent 70%);
+  }
+
+  .cta-banner h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 8vw, 110px);
+    line-height: 0.95;
+    margin-bottom: 32px;
+  }
+
+  .cta-banner h2 em {
+    font-style: normal;
+    color: var(--orange);
+  }
+
+  .cta-banner p {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 48px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+
+  .footer-logo span { color: var(--orange); }
+
+  footer p {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 16px 20px; }
+    .hero { padding: 120px 20px 60px; }
+    .section, .features, .packages { padding: 70px 20px; }
+    .before-after, .features-grid, .steps, .packages-grid, .for-inner { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: 1fr; gap: 24px; }
+    .hiw-full, .for-section, .faq-section { padding: 70px 20px; }
+    .stats-band { padding: 50px 20px; }
+    .cta-banner { padding: 80px 20px; }
+    footer { flex-direction: column; text-align: center; padding: 30px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">DTF<span>PREP</span>.ONLINE</a>
+  <a class="nav-cta" href="#" onclick="openBooking();return false;">Book Free Call</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-label">Done-for-you DTF file prep</div>
+  <h1>Scale Your Print Business <em>Without The Grind</em></h1>
+  <p class="hero-sub">
+    Stop spending <strong>4–6 hours daily</strong> fixing files.<br>
+    We prep your DTF orders — you focus on printing and growing.
+  </p>
+  <div class="hero-actions">
+    <a class="btn-primary" href="#" onclick="openBooking();return false;">Book a Free Strategy Call</a>
+    <span class="hero-note">No commitment. 30 minutes.</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item">Print-Ready Gang Sheets</div>
+    <div class="ticker-item">Background Removal</div>
+    <div class="ticker-item">DPI & Resolution Fixes</div>
+    <div class="ticker-item">12–24hr Turnaround</div>
+    <div class="ticker-item">Alignment & Sizing Accuracy</div>
+    <div class="ticker-item">US Print Shop Standards</div>
+    <div class="ticker-item">Print-Ready Gang Sheets</div>
+    <div class="ticker-item">Background Removal</div>
+    <div class="ticker-item">DPI & Resolution Fixes</div>
+    <div class="ticker-item">12–24hr Turnaround</div>
+    <div class="ticker-item">Alignment & Sizing Accuracy</div>
+    <div class="ticker-item">US Print Shop Standards</div>
+  </div>
+</div>
+
+<!-- BEFORE / AFTER -->
+<div style="background: var(--black); padding: 100px 40px;">
+<div class="section" style="padding: 0;">
+  <div class="section-label reveal">Workflow Transformation</div>
+  <h2 class="section-title reveal">Before & After<br>Working With Us</h2>
+  <div class="before-after reveal">
+    <div class="ba-card">
+      <div class="ba-card-label bad">✕ Before</div>
+      <ul class="ba-list">
+        <li><span class="icon">❌</span> 4–6 hours daily fixing files</li>
+        <li><span class="icon">❌</span> Inconsistent sizing & placements</li>
+        <li><span class="icon">❌</span> Costly print mistakes & reprints</li>
+        <li><span class="icon">❌</span> Overwhelmed during peak seasons</li>
+        <li><span class="icon">❌</span> Risky inexperienced hires</li>
+      </ul>
+    </div>
+    <div class="ba-card after">
+      <div class="ba-card-label good">✓ After</div>
+      <ul class="ba-list">
+        <li><span class="icon">✅</span> Print-ready gang sheets, every time</li>
+        <li><span class="icon">✅</span> Accurate sizing & alignment</li>
+        <li><span class="icon">✅</span> Organized daily order system</li>
+        <li><span class="icon">✅</span> Faster production turnaround</li>
+        <li><span class="icon">✅</span> Dedicated remote prep department</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- STATS -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat reveal">
+      <div class="stat-num">3–5</div>
+      <div class="stat-label">Hours Saved Per Day</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">90%</div>
+      <div class="stat-label">Reduction in Prep Errors</div>
+    </div>
+    <div class="stat reveal">
+      <div class="stat-num">100+</div>
+      <div class="stat-label">Hours Freed Per Month</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="hiw-full">
+  <div class="hiw-inner">
+    <div class="section-label reveal">Simple Process</div>
+    <h2 class="section-title reveal">How It Works</h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-title">Order Review</div>
+        <p>We receive your DTF orders and carefully review every file before touching anything.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-title">File Prep</div>
+        <p>We resize, clean backgrounds, adjust resolution, fix transparency issues, and prepare optimized gang sheets.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-title">Quality Check</div>
+        <p>Every design is checked for alignment, sizing accuracy, and print-readiness — so you don't lose money.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-title">Ready to Print</div>
+        <p>Fully organized, production-ready files delivered. Your team prints immediately. No friction.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT WE DO -->
+<div class="features">
+  <div class="section-label reveal">Services</div>
+  <h2 class="section-title reveal">What We<br>Do For You</h2>
+  <div class="features-grid">
+    <div class="feature-item reveal">
+      <div class="feature-check">✓</div>
+      <div class="feature-text">Resize designs correctly <small>Based on garment size per order</small></div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-check">✓</div>
+      <div class="feature-text">Create optimized gang sheets <small>Maximum efficiency, minimal waste</small></div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-check">✓</div>
+      <div class="feature-text">Remove backgrounds & clean edges <small>Crisp, professional results</small></div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-check">✓</div>
+      <div class="feature-text">Adjust DPI & resolution <small>Print-ready every single time</small></div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-check">✓</div>
+      <div class="feature-text">Organize orders per batch <small>Streamlined daily workflow</small></div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-check">✓</div>
+      <div class="feature-text">Double-check alignment & spacing <small>Zero guesswork on your end</small></div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-check">✓</div>
+      <div class="feature-text">Reduce costly reprints <small>Catch errors before they cost you</small></div>
+    </div>
+    <div class="feature-item reveal">
+      <div class="feature-check">✓</div>
+      <div class="feature-text">We become your remote prep department <small>Not freelancers — a real system</small></div>
+    </div>
+  </div>
+</div>
+
+<!-- WHO THIS IS FOR -->
+<div class="for-section">
+  <div class="for-inner">
+    <div>
+      <div class="section-label reveal">Ideal Fit</div>
+      <h2 class="section-title reveal">Who This<br>Is For</h2>
+      <ul class="for-list">
+        <li class="reveal"><span>🖨</span> DTF print shops processing 20+ orders daily</li>
+        <li class="reveal"><span>🇺🇸</span> US-based sellers overwhelmed with prep work</li>
+        <li class="reveal"><span>📈</span> Print businesses scaling fast</li>
+        <li class="reveal"><span>😌</span> Owners who want peace of mind</li>
+      </ul>
+    </div>
+    <div class="for-aside reveal">
+      <div class="for-aside-title">Why Not Just<br><span>Hire In-House?</span></div>
+      <p>Hiring a full-time employee in the US means salary, benefits, training time, and costly mistakes while they learn.</p>
+      <p>We are trained, experienced, and ready from day one — at a fraction of the cost.</p>
+      <p style="color: var(--white); font-weight: 600;">More affordable. More consistent. Less risky.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<div class="packages">
+  <div class="section-label reveal">Pricing</div>
+  <h2 class="section-title reveal">Our Packages</h2>
+  <div class="packages-grid">
+
+    <div class="pkg reveal">
+      <div class="pkg-name">Starter</div>
+      <div class="pkg-desc">For growing print shops</div>
+      <div class="pkg-price"><span>Starting at </span>$<span style="font-family:'Bebas Neue';font-size:52px;">995</span></div>
+      <ul class="pkg-features">
+        <li>Up to 30 orders per day</li>
+        <li>File resizing</li>
+        <li>Basic gang sheet creation</li>
+        <li>Background cleanup</li>
+        <li>Quality check</li>
+      </ul>
+      <a class="pkg-btn" href="#" onclick="openBooking();return false;">Book a Call</a>
+    </div>
+
+    <div class="pkg featured reveal">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-name">Growth</div>
+      <div class="pkg-desc">For scaling print businesses</div>
+      <div class="pkg-price"><span>Starting at </span>$<span style="font-family:'Bebas Neue';font-size:52px;">1,495</span></div>
+      <ul class="pkg-features">
+        <li>Up to 50 orders per day</li>
+        <li>Advanced gang sheet optimization</li>
+        <li>Priority turnaround</li>
+        <li>Dedicated prep specialist</li>
+        <li>Order organization system</li>
+      </ul>
+      <a class="pkg-btn" href="#" onclick="openBooking();return false;">Book a Call</a>
+    </div>
+
+    <div class="pkg reveal">
+      <div class="pkg-name">Unlimited</div>
+      <div class="pkg-desc">For high-volume DTF operations</div>
+      <div class="pkg-price"><span>Starting at </span>$<span style="font-family:'Bebas Neue';font-size:52px;">3,000</span></div>
+      <ul class="pkg-features">
+        <li>Unlimited monthly prep (fair use)</li>
+        <li>Dedicated prep team</li>
+        <li>Same-day turnaround</li>
+        <li>Workflow optimization consulting</li>
+        <li>Weekly performance report</li>
+      </ul>
+      <a class="pkg-btn" href="#" onclick="openBooking();return false;">Book a Call</a>
+    </div>
+
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="faq-section">
+  <div class="faq-inner">
+    <div class="section-label reveal">Got Questions?</div>
+    <h2 class="section-title reveal">FAQ</h2>
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How do I know if I'm a good fit?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">If you're a US-based DTF print shop processing consistent daily orders and want to scale without hiring in-house staff — you're a great fit. We specialize in busy shops that value accuracy and speed.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is my client data safe?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">Absolutely. We operate with strict confidentiality and secure file handling protocols. Your client orders and designs are handled with the same care as if they were our own.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How fast is turnaround?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">Most files are ready within 12–24 hours depending on volume. Growth and Unlimited plans receive priority processing, with same-day options available on the Unlimited plan.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Is this cheaper than hiring in-house?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">
+          <div class="faq-a-inner">Yes — significantly. Hiring in the US means salary, benefits, training, and expensive mistakes while they ramp up. We are trained, experienced, and ready from day one. No HR headaches.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FINAL CTA -->
+<section class="cta-banner" id="call">
+  <h2 class="reveal">Stop Wasting<br>Hours On <em>Prep Work</em></h2>
+  <p class="reveal">Let your printers print. Let us handle the rest.</p>
+  <a class="btn-primary reveal" href="#" onclick="openBooking();return false;">Book a Free Strategy Call</a>
+</section>
+
+<!-- BOOKING MODAL -->
+<div id="bookingModal" style="display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,0.85); backdrop-filter:blur(8px); overflow-y:auto; padding:40px 20px;">
+  <div id="bookingBox" style="background:#1a1714; max-width:560px; margin:0 auto; border-top:3px solid #ff4e00; position:relative;">
+
+    <!-- Close -->
+    <button onclick="closeBooking()" style="position:absolute; top:16px; right:20px; background:none; border:none; color:#9a9590; font-size:28px; cursor:pointer; line-height:1;">×</button>
+
+    <!-- Step 1: Pick a date -->
+    <div id="step1" style="padding:48px 40px;">
+      <div style="font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#ff4e00; margin-bottom:16px;">Step 1 of 3</div>
+      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:38px; margin-bottom:8px; letter-spacing:0.03em;">Pick a Date</h3>
+      <p style="color:#9a9590; font-size:14px; margin-bottom:32px;">Mon–Sat · 9:00 AM – 5:00 PM EST · 30 min call</p>
+
+      <!-- Calendar -->
+      <div id="calHeader" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <button onclick="prevMonth()" style="background:none; border:1px solid rgba(245,242,236,0.1); color:#f5f2ec; padding:8px 14px; cursor:pointer; font-size:16px;">‹</button>
+        <span id="calMonthLabel" style="font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:0.08em;"></span>
+        <button onclick="nextMonth()" style="background:none; border:1px solid rgba(245,242,236,0.1); color:#f5f2ec; padding:8px 14px; cursor:pointer; font-size:16px;">›</button>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px; margin-bottom:8px;">
+        <div style="text-align:center; font-size:11px; color:#9a9590; font-family:'DM Mono',monospace; padding:4px;">SUN</div>
+        <div style="text-align:center; font-size:11px; color:#9a9590; font-family:'DM Mono',monospace; padding:4px;">MON</div>
+        <div style="text-align:center; font-size:11px; color:#9a9590; font-family:'DM Mono',monospace; padding:4px;">TUE</div>
+        <div style="text-align:center; font-size:11px; color:#9a9590; font-family:'DM Mono',monospace; padding:4px;">WED</div>
+        <div style="text-align:center; font-size:11px; color:#9a9590; font-family:'DM Mono',monospace; padding:4px;">THU</div>
+        <div style="text-align:center; font-size:11px; color:#9a9590; font-family:'DM Mono',monospace; padding:4px;">FRI</div>
+        <div style="text-align:center; font-size:11px; color:#9a9590; font-family:'DM Mono',monospace; padding:4px;">SAT</div>
+      </div>
+      <div id="calGrid" style="display:grid; grid-template-columns:repeat(7,1fr); gap:4px;"></div>
+    </div>
+
+    <!-- Step 2: Pick a time -->
+    <div id="step2" style="padding:48px 40px; display:none;">
+      <div style="font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#ff4e00; margin-bottom:16px;">Step 2 of 3</div>
+      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:38px; margin-bottom:8px; letter-spacing:0.03em;">Pick a Time</h3>
+      <p id="step2DateLabel" style="color:#9a9590; font-size:14px; margin-bottom:32px;"></p>
+      <div id="timeGrid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:32px;"></div>
+      <button onclick="goStep(1)" style="background:none; border:none; color:#9a9590; font-size:13px; cursor:pointer; text-decoration:underline;">← Back</button>
+    </div>
+
+    <!-- Step 3: Your details -->
+    <div id="step3" style="padding:48px 40px; display:none;">
+      <div style="font-family:'DM Mono',monospace; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; color:#ff4e00; margin-bottom:16px;">Step 3 of 3</div>
+      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:38px; margin-bottom:8px; letter-spacing:0.03em;">Your Details</h3>
+      <p id="step3Summary" style="color:#9a9590; font-size:14px; margin-bottom:32px;"></p>
+
+      <div style="display:flex; flex-direction:column; gap:16px; margin-bottom:28px;">
+        <div>
+          <label style="font-size:12px; font-family:'DM Mono',monospace; letter-spacing:0.15em; text-transform:uppercase; color:#9a9590; display:block; margin-bottom:8px;">Full Name *</label>
+          <input id="bkName" type="text" placeholder="Jane Smith" style="width:100%; background:#0a0a0a; border:1px solid rgba(245,242,236,0.12); color:#f5f2ec; padding:14px 16px; font-family:'DM Sans',sans-serif; font-size:15px; outline:none;">
+        </div>
+        <div>
+          <label style="font-size:12px; font-family:'DM Mono',monospace; letter-spacing:0.15em; text-transform:uppercase; color:#9a9590; display:block; margin-bottom:8px;">Email Address *</label>
+          <input id="bkEmail" type="email" placeholder="jane@yourshop.com" style="width:100%; background:#0a0a0a; border:1px solid rgba(245,242,236,0.12); color:#f5f2ec; padding:14px 16px; font-family:'DM Sans',sans-serif; font-size:15px; outline:none;">
+        </div>
+        <div>
+          <label style="font-size:12px; font-family:'DM Mono',monospace; letter-spacing:0.15em; text-transform:uppercase; color:#9a9590; display:block; margin-bottom:8px;">Business Name</label>
+          <input id="bkBiz" type="text" placeholder="Your Print Shop" style="width:100%; background:#0a0a0a; border:1px solid rgba(245,242,236,0.12); color:#f5f2ec; padding:14px 16px; font-family:'DM Sans',sans-serif; font-size:15px; outline:none;">
+        </div>
+        <div>
+          <label style="font-size:12px; font-family:'DM Mono',monospace; letter-spacing:0.15em; text-transform:uppercase; color:#9a9590; display:block; margin-bottom:8px;">How many orders/day?</label>
+          <input id="bkOrders" type="text" placeholder="e.g. 30–50" style="width:100%; background:#0a0a0a; border:1px solid rgba(245,242,236,0.12); color:#f5f2ec; padding:14px 16px; font-family:'DM Sans',sans-serif; font-size:15px; outline:none;">
+        </div>
+      </div>
+
+      <div id="bkError" style="color:#ff6b6b; font-size:13px; margin-bottom:16px; display:none;"></div>
+
+      <button onclick="submitBooking()" id="bkSubmitBtn" style="width:100%; background:#ff4e00; color:#f5f2ec; border:none; font-family:'DM Sans',sans-serif; font-size:14px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; padding:18px; cursor:pointer; transition:background 0.2s;">
+        Confirm Booking
+      </button>
+      <div style="margin-top:12px; text-align:center;">
+        <button onclick="goStep(2)" style="background:none; border:none; color:#9a9590; font-size:13px; cursor:pointer; text-decoration:underline;">← Back</button>
+      </div>
+    </div>
+
+    <!-- Step 4: Confirmed -->
+    <div id="step4" style="padding:64px 40px; text-align:center; display:none;">
+      <div style="font-size:56px; margin-bottom:24px;">✅</div>
+      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:44px; color:#ff4e00; margin-bottom:12px; letter-spacing:0.03em;">You're Booked!</h3>
+      <p id="step4Summary" style="color:#9a9590; font-size:16px; line-height:1.7; margin-bottom:32px;"></p>
+      <p style="color:#f5f2ec; font-size:14px; font-weight:600;">A Zoom invite will be sent to your email shortly.</p>
+      <p style="color:#9a9590; font-size:13px; margin-top:8px;">Check your inbox (and spam folder).</p>
+      <button onclick="closeBooking()" style="margin-top:32px; background:none; border:1px solid rgba(245,242,236,0.15); color:#f5f2ec; padding:12px 28px; font-family:'DM Sans',sans-serif; font-size:13px; font-weight:600; cursor:pointer; letter-spacing:0.08em; text-transform:uppercase;">Close</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">DTF<span>PREP</span>.ONLINE</div>
+  <p>© 2025 dtfprep.online. All rights reserved.</p>
+  <p>US-Based Print Shop Services</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // ── BOOKING SYSTEM ──────────────────────────────────────────────
+  const OWNER_EMAIL = 'johnmark.l.lumapac@gmail.com';
+  const AVAILABLE_DAYS = [1,2,3,4,5,6]; // Mon=1 ... Sat=6 (0=Sun)
+  const START_HOUR = 9;
+  const END_HOUR = 17;
+  const SLOT_MINUTES = 30;
+
+  let calYear, calMonth, selectedDate = null, selectedTime = null;
+
+  function openBooking() {
+    const now = new Date();
+    calYear = now.getFullYear();
+    calMonth = now.getMonth();
+    document.getElementById('bookingModal').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    goStep(1);
+    renderCalendar();
+  }
+
+  function closeBooking() {
+    document.getElementById('bookingModal').style.display = 'none';
+    document.body.style.overflow = '';
+    selectedDate = null; selectedTime = null;
+  }
+
+  function goStep(n) {
+    [1,2,3,4].forEach(i => document.getElementById('step'+i).style.display = i===n ? 'block' : 'none');
+  }
+
+  function renderCalendar() {
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('calMonthLabel').textContent = monthNames[calMonth] + ' ' + calYear;
+    const grid = document.getElementById('calGrid');
+    grid.innerHTML = '';
+    const today = new Date(); today.setHours(0,0,0,0);
+    const firstDay = new Date(calYear, calMonth, 1).getDay();
+    const daysInMonth = new Date(calYear, calMonth+1, 0).getDate();
+
+    for (let i = 0; i < firstDay; i++) {
+      const blank = document.createElement('div');
+      grid.appendChild(blank);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const date = new Date(calYear, calMonth, d);
+      const dayOfWeek = date.getDay();
+      const isPast = date < today;
+      const isAvail = AVAILABLE_DAYS.includes(dayOfWeek) && !isPast;
+      const isSel = selectedDate && date.toDateString() === selectedDate.toDateString();
+
+      const btn = document.createElement('button');
+      btn.textContent = d;
+      btn.style.cssText = `
+        padding: 10px 4px; border: 1px solid ${isSel ? '#ff4e00' : 'rgba(245,242,236,0.08)'};
+        background: ${isSel ? '#ff4e00' : isAvail ? 'rgba(245,242,236,0.04)' : 'transparent'};
+        color: ${isSel ? '#fff' : isAvail ? '#f5f2ec' : '#3d3935'};
+        cursor: ${isAvail ? 'pointer' : 'not-allowed'};
+        font-family: 'DM Sans', sans-serif; font-size: 14px;
+        transition: all 0.15s;
+      `;
+      if (isAvail) {
+        btn.onmouseover = () => { if (!isSel) { btn.style.background='rgba(255,78,0,0.2)'; btn.style.borderColor='#ff4e00'; } };
+        btn.onmouseout = () => { if (!isSel) { btn.style.background='rgba(245,242,236,0.04)'; btn.style.borderColor='rgba(245,242,236,0.08)'; } };
+        btn.onclick = () => { selectedDate = date; renderCalendar(); showTimeStep(); };
+      }
+      grid.appendChild(btn);
+    }
+  }
+
+  function prevMonth() {
+    calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; }
+    renderCalendar();
+  }
+
+  function nextMonth() {
+    calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; }
+    renderCalendar();
+  }
+
+  function showTimeStep() {
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const label = days[selectedDate.getDay()] + ', ' + months[selectedDate.getMonth()] + ' ' + selectedDate.getDate() + ', ' + selectedDate.getFullYear();
+    document.getElementById('step2DateLabel').textContent = label + ' · 9:00 AM – 5:00 PM EST';
+
+    const grid = document.getElementById('timeGrid');
+    grid.innerHTML = '';
+    for (let h = START_HOUR; h < END_HOUR; h++) {
+      for (let m = 0; m < 60; m += SLOT_MINUTES) {
+        const hDisplay = h > 12 ? h - 12 : h;
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const mStr = m === 0 ? '00' : m;
+        const timeStr = `${hDisplay}:${mStr} ${ampm}`;
+        const isSel = selectedTime === timeStr;
+
+        const btn = document.createElement('button');
+        btn.textContent = timeStr;
+        btn.style.cssText = `
+          padding: 12px 8px; border: 1px solid ${isSel ? '#ff4e00' : 'rgba(245,242,236,0.1)'};
+          background: ${isSel ? '#ff4e00' : 'transparent'};
+          color: ${isSel ? '#fff' : '#f5f2ec'};
+          cursor: pointer; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500;
+          transition: all 0.15s;
+        `;
+        btn.onmouseover = () => { if (selectedTime !== timeStr) { btn.style.background='rgba(255,78,0,0.2)'; btn.style.borderColor='#ff4e00'; } };
+        btn.onmouseout = () => { if (selectedTime !== timeStr) { btn.style.background='transparent'; btn.style.borderColor='rgba(245,242,236,0.1)'; } };
+        btn.onclick = () => { selectedTime = timeStr; showDetailsStep(); };
+        grid.appendChild(btn);
+      }
+    }
+    goStep(2);
+  }
+
+  function showDetailsStep() {
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const label = days[selectedDate.getDay()] + ', ' + months[selectedDate.getMonth()] + ' ' + selectedDate.getDate() + ' at ' + selectedTime + ' EST';
+    document.getElementById('step3Summary').textContent = '📅 ' + label + ' · 30 min Zoom call';
+    goStep(3);
+  }
+
+  function submitBooking() {
+    const name = document.getElementById('bkName').value.trim();
+    const email = document.getElementById('bkEmail').value.trim();
+    const biz = document.getElementById('bkBiz').value.trim();
+    const orders = document.getElementById('bkOrders').value.trim();
+    const errEl = document.getElementById('bkError');
+
+    if (!name || !email) { errEl.textContent = 'Please fill in your name and email.'; errEl.style.display='block'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errEl.textContent = 'Please enter a valid email address.'; errEl.style.display='block'; return; }
+    errEl.style.display = 'none';
+
+    const btn = document.getElementById('bkSubmitBtn');
+    btn.textContent = 'Confirming...';
+    btn.disabled = true;
+
+    const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const dateLabel = days[selectedDate.getDay()] + ', ' + months[selectedDate.getMonth()] + ' ' + selectedDate.getDate() + ', ' + selectedDate.getFullYear();
+
+    // Send via mailto as fallback (works without a backend)
+    const subject = encodeURIComponent(`New Strategy Call Booking — ${name} — ${dateLabel} at ${selectedTime} EST`);
+    const body = encodeURIComponent(
+      `NEW BOOKING REQUEST\n\n` +
+      `Name: ${name}\n` +
+      `Email: ${email}\n` +
+      `Business: ${biz || 'Not provided'}\n` +
+      `Orders/Day: ${orders || 'Not provided'}\n\n` +
+      `Date: ${dateLabel}\n` +
+      `Time: ${selectedTime} EST\n` +
+      `Duration: 30 minutes (Zoom)\n\n` +
+      `Please send a Zoom invite to the client's email above.`
+    );
+
+    // Open mailto to notify owner
+    window.location.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
+
+    // Show confirmation
+    setTimeout(() => {
+      const months2 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      document.getElementById('step4Summary').textContent =
+        `${dateLabel} at ${selectedTime} EST\nZoom · 30 minutes\n\nWe'll send a confirmation to ${email} shortly.`;
+      goStep(4);
+    }, 800);
+  }
+
+  // Close modal on backdrop click
+  document.getElementById('bookingModal').addEventListener('click', function(e) {
+    if (e.target === this) closeBooking();
+  });
+
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 60 * (Array.from(revealEls).indexOf(entry.target) % 4));
+        ob
