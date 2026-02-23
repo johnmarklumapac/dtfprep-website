@@ -782,6 +782,7 @@
     footer { flex-direction: column; text-align: center; padding: 30px 20px; }
   }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 </head>
 <body>
 
@@ -1319,31 +1320,31 @@
     const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
     const dateLabel = days[selectedDate.getDay()] + ', ' + months[selectedDate.getMonth()] + ' ' + selectedDate.getDate() + ', ' + selectedDate.getFullYear();
 
-    // Send via mailto as fallback (works without a backend)
-    const subject = encodeURIComponent(`New Strategy Call Booking — ${name} — ${dateLabel} at ${selectedTime} EST`);
-    const body = encodeURIComponent(
-      `NEW BOOKING REQUEST\n\n` +
-      `Name: ${name}\n` +
-      `Email: ${email}\n` +
-      `Business: ${biz || 'Not provided'}\n` +
-      `Orders/Day: ${orders || 'Not provided'}\n\n` +
-      `Date: ${dateLabel}\n` +
-      `Time: ${selectedTime} EST\n` +
-      `Duration: 30 minutes (Zoom)\n\n` +
-      `Please send a Zoom invite to the client's email above.`
-    );
-
-    // Open mailto to notify owner
-    window.location.href = `mailto:${OWNER_EMAIL}?subject=${subject}&body=${body}`;
-
-    // Show confirmation
-    setTimeout(() => {
-      const months2 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    // Send via EmailJS
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      from_name: name,
+      from_email: email,
+      business: biz || 'Not provided',
+      orders: orders || 'Not provided',
+      date: dateLabel,
+      time: selectedTime
+    }, EMAILJS_PUBLIC_KEY).then(() => {
       document.getElementById('step4Summary').textContent =
-        `${dateLabel} at ${selectedTime} EST\nZoom · 30 minutes\n\nWe'll send a confirmation to ${email} shortly.`;
+        `${dateLabel} at ${selectedTime} EST\nZoom · 30 minutes\n\nWe'll be in touch at ${email} shortly.`;
       goStep(4);
-    }, 800);
+    }).catch((err) => {
+      btn.textContent = 'Confirm Booking';
+      btn.disabled = false;
+      errEl.textContent = 'Something went wrong. Please try again or email us directly.';
+      errEl.style.display = 'block';
+      console.error('EmailJS error:', err);
+    });
   }
+
+  // ── EMAILJS SEND ────────────────────────────────────────────────
+  const EMAILJS_SERVICE_ID = 'service_dtf';
+  const EMAILJS_TEMPLATE_ID = 'template_dtf';
+  const EMAILJS_PUBLIC_KEY = 'ngslY1hkIVVM-OozJ';
 
   // Close modal on backdrop click
   document.getElementById('bookingModal').addEventListener('click', function(e) {
